@@ -1,0 +1,492 @@
+/* ==========================================================
+   增量样式：BOSS 状态栏 / 岗位粘贴 / 截图 / 安装向导
+   ========================================================== */
+
+/* ---------------- 顶部 BOSS 连接状态栏 ---------------- */
+.boss-bar{
+  flex:0 0 40px;height:40px;
+  display:flex;align-items:center;gap:10px;
+  padding:0 26px;
+  font-size:12.5px;color:var(--muted);
+  border-bottom:1px solid var(--line);
+  background:rgba(9,14,24,.55);
+  transition:background .3s,border-color .3s;
+}
+.boss-bar .dot{
+  width:8px;height:8px;border-radius:50%;background:var(--muted-2);flex:0 0 auto;
+  transition:.3s;
+}
+.boss-bar.ok{border-bottom-color:rgba(52,211,153,.28);background:rgba(52,211,153,.06)}
+.boss-bar.ok .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.boss-bar.warn{border-bottom-color:rgba(251,191,36,.28);background:rgba(251,191,36,.05)}
+.boss-bar.warn .dot{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.boss-bar.err{border-bottom-color:rgba(251,113,133,.3);background:rgba(251,113,133,.06)}
+.boss-bar.err .dot{background:var(--rose);box-shadow:0 0 10px var(--rose)}
+.boss-bar .txt{color:var(--text);font-weight:500}
+.boss-bar .meta{margin-left:auto;color:var(--muted-2);font-size:11.5px;font-variant-numeric:tabular-nums}
+.boss-bar button{flex:0 0 auto}
+.boss-bar-spacer{flex:1 1 auto}
+
+/* ---------------- 下拉框可读性（原生 select 在深色页里几乎看不见）---------------- */
+:root{ color-scheme: dark; }
+
+select,
+.job-picker select,
+#job-edit-select{
+  background-color:#111a2b;
+  color:#e8eefb;
+  border:1px solid rgba(148,163,184,.35);
+}
+select:focus{ outline:none; border-color:rgba(45,212,191,.6) }
+
+/* 选项列表：Chrome/Edge 会按 option 自己的颜色渲染，必须单独给 */
+select option,
+select optgroup{
+  background-color:#111a2b;
+  color:#e8eefb;
+  font-size:13.5px;
+  padding:8px 10px;
+}
+select option:checked,
+select option:hover{
+  background-color:#1d4ed8;
+  color:#ffffff;
+}
+select option:disabled{ color:#64748b }
+
+/* 顶部岗位下拉和岗位要求页的「选择要修改的岗位」统一加宽一点 */
+#job-select{ min-width:200px }
+#job-edit-select{
+  min-width:320px;max-width:520px;
+  border-radius:9px;padding:8px 32px 8px 12px;
+  font-size:13.5px;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a9b8d0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+.job-picker-row{ display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 2px 10px }
+.job-picker-row .hint{ color:var(--muted-2);font-size:12px }
+
+/* ---------------- 品牌副标题 ---------------- */
+.brand-text small{
+  font-size:10.5px;color:var(--muted-2);
+  letter-spacing:.16em;margin-top:2px;
+}
+
+/* ---------------- 视图顶部工具栏（状态条 + 操作按钮） ---------------- */
+.view-toolbar{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;flex-wrap:wrap;
+}
+.view-toolbar .collect-strip{ margin-left:0 }
+.view-toolbar .top-actions{ margin-left:auto }
+
+/* ---------------- 顶部免责声明 ---------------- */
+.disclaimer-top{
+  margin-left:auto;
+  padding:6px 13px;border-radius:9px;
+  background:rgba(251,113,133,.1);
+  border:1px solid rgba(251,113,133,.32);
+  color:#fda4af;
+  font-size:11.5px;line-height:1.5;
+  max-width:640px;
+}
+.disclaimer-top b{ color:#fb7185 }
+
+/* ---------------- 设置页底部免责声明 ---------------- */
+.disclaimer-box{
+  margin-top:16px;padding:12px 15px;border-radius:10px;
+  background:rgba(251,113,133,.08);
+  border:1px solid rgba(251,113,133,.28);
+  color:#fda4af;font-size:12.5px;line-height:1.85;
+}
+.disclaimer-box b{ display:block;color:#fb7185;margin-bottom:4px }
+
+/* ---------------- 浏览器启动冷却倒计时 ---------------- */
+.cooldown{
+  margin-top:7px;
+  font-size:11.5px;color:var(--amber);
+  text-align:center;line-height:1.6;
+}
+.cooldown b{ color:#fbbf24;font-variant-numeric:tabular-nums }
+
+/* ---------------- 连接卡下方的一句话提醒 ---------------- */
+.conn-tip{
+  margin:9px 0 0;
+  font-size:11px;line-height:1.6;
+  color:var(--muted-2,#8394ad);
+  text-align:center;
+}
+
+/* ---------------- 使用手册 ---------------- */
+.manual-list{ display:flex;flex-direction:column;gap:12px }
+.manual-item{
+  padding:12px 14px;border-radius:12px;
+  background:rgba(148,163,184,.06);
+  border:1px solid rgba(148,163,184,.16);
+}
+.manual-item b{ display:block;color:var(--text,#e8eefb);font-size:13.5px;margin-bottom:5px }
+.manual-item p{ margin:0;color:var(--muted,#94a3b8);font-size:12.5px;line-height:1.85 }
+.manual-item.warn{ border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06) }
+.manual-item.warn b{ color:#fbbf24 }
+
+.faq-list{ display:flex;flex-direction:column;gap:10px }
+.faq-item{
+  padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(148,163,184,.16);
+  background:rgba(148,163,184,.04);
+}
+.faq-item b{ color:var(--text,#e8eefb);font-size:13px }
+.faq-item p{ margin:6px 0 0;color:var(--muted,#94a3b8);font-size:12.5px;line-height:1.85 }
+
+/* ---------------- 导航拖动排序 ---------------- */
+.nav-item[draggable="true"]{ cursor:grab }
+.nav-item.dragging{
+  opacity:.45;
+  background:rgba(45,212,191,.12);
+  border-radius:9px;
+}
+
+/* ---------------- 采集时的提醒条 ---------------- */
+.collect-hint{
+  margin:0 0 14px;padding:11px 15px;border-radius:10px;
+  background:rgba(251,191,36,.08);
+  border:1px solid rgba(251,191,36,.3);
+  color:var(--muted);
+  font-size:12.5px;line-height:1.9;
+}
+.collect-hint b{ color:#fbbf24 }
+
+/* ---------------- 侧边栏「启动浏览器」按钮 ---------------- */
+.btn.block{
+  width:100%;
+  justify-content:center;
+  margin-top:9px;
+  font-size:12.5px;
+  padding:7px 10px;
+}
+.conn-card .btn.block{
+  background:rgba(45,212,191,.12);
+  border-color:rgba(45,212,191,.34);
+  color:#5eead4;
+}
+.conn-card .btn.block:hover{
+  background:rgba(45,212,191,.2);
+}
+.conn-card .btn.block:disabled{
+  opacity:.55;
+  cursor:default;
+}
+.conn-card.online .btn.block{
+  background:rgba(148,163,184,.07);
+  border-color:var(--line-strong);
+  color:var(--muted);
+}
+
+/* ---------------- 自动沟通方案页 ---------------- */
+.auto-steps{ display:flex;flex-direction:column;gap:10px;padding:2px }
+.auto-step{
+  display:flex;gap:14px;
+  padding:13px 15px;border-radius:11px;
+  background:rgba(148,163,184,.045);
+  border:1px solid var(--line);
+}
+.auto-step .as-n{
+  flex:0 0 34px;font-size:12px;font-weight:700;letter-spacing:.06em;
+  color:var(--indigo);padding-top:2px;font-variant-numeric:tabular-nums;
+}
+.auto-step .as-body b{ color:var(--text);font-size:13.5px }
+.auto-step .as-body p{ margin-top:5px;color:var(--muted);font-size:12.5px;line-height:1.8 }
+
+.auto-questions{ display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;padding:2px }
+.auto-q{
+  padding:12px 14px;border-radius:10px;
+  background:rgba(129,140,248,.06);
+  border:1px solid rgba(129,140,248,.22);
+}
+.auto-q b{ display:block;color:var(--text);font-size:13px }
+.auto-q span{ display:block;margin-top:5px;color:var(--muted);font-size:12.5px;line-height:1.75 }
+
+/* ---------------- 岗位信息粘贴区 ---------------- */
+.paste-job{
+  width:100%;min-height:148px;
+  border:none;border-bottom:1px solid var(--line);
+  background:rgba(3,7,14,.35);
+  padding:14px 17px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.8;
+  color:var(--text);resize:vertical;
+}
+.paste-job:focus{outline:none;background:rgba(45,212,191,.035)}
+.pj-foot{
+  padding:12px 17px;display:flex;align-items:center;gap:13px;flex-wrap:wrap;
+}
+#paste-job-body.hidden{display:none}
+
+/* ---------------- 安装方式切换 ---------------- */
+.install-tabs{display:flex;gap:7px;padding:13px 17px 0}
+.install-tabs button{
+  padding:7px 15px;border-radius:9px;font-size:13px;color:var(--muted);
+  border:1px solid var(--line);background:rgba(148,163,184,.05);transition:.16s;
+}
+.install-tabs button:hover{color:var(--text);border-color:var(--line-strong)}
+.install-tabs button.on{
+  background:var(--teal-dim);color:var(--teal);
+  border-color:rgba(45,212,191,.38);
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.12);
+}
+.install-pane{display:none;padding:14px 17px 18px}
+.install-pane.active{display:block;animation:fadeUp .25s ease}
+
+/* ---------------- 候选人卡片截图 ---------------- */
+.cand,.cand.with-shot{grid-template-columns:34px 212px 1fr auto}
+.cand-shot{
+  width:212px;height:92px;border-radius:8px;
+  object-fit:cover;
+  object-position:left center;   /* 左上角才是姓名/年龄/期望，重点看这里 */
+  border:1px solid var(--line-strong);
+  cursor:zoom-in;background:#0a1120;flex:0 0 auto;
+  transition:.16s;
+}
+.cand-shot:hover{border-color:rgba(45,212,191,.55);transform:scale(1.03)}
+.shot-empty{
+  width:212px;height:92px;border-radius:8px;
+  border:1px dashed var(--line-strong);
+  display:grid;place-items:center;
+  font-size:11px;color:var(--muted-2);
+  flex:0 0 auto;line-height:1.5;text-align:center;padding:4px;
+}
+
+/* 大图预览 */
+.shot-viewer{
+  position:fixed;inset:0;z-index:400;display:grid;place-items:center;
+  background:rgba(3,6,12,.86);backdrop-filter:blur(6px);cursor:zoom-out;
+}
+.shot-viewer img{
+  max-width:88vw;max-height:86vh;border-radius:12px;
+  border:1px solid var(--line-strong);box-shadow:0 30px 80px -30px #000;
+}
+
+/* ---------------- 反馈弹窗 ---------------- */
+.fb-reason{
+  width:100%;min-height:86px;margin-top:10px;
+  background:rgba(148,163,184,.06);border:1px solid var(--line-strong);
+  border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;
+  color:var(--text);resize:vertical;
+}
+.fb-reason:focus{outline:none;border-color:rgba(45,212,191,.5)}
+.fb-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fb-chips .chip{cursor:pointer;transition:.15s}
+.fb-chips .chip:hover{background:rgba(45,212,191,.14);color:var(--teal);border-color:rgba(45,212,191,.32)}
+.fb-result{margin-top:14px;padding:12px 14px;border-radius:10px;
+  background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.22);font-size:12.5px;line-height:1.8}
+.fb-result h4{font-size:12.5px;color:var(--indigo);margin-bottom:6px;font-weight:600}
+.fb-result ul{margin:0;padding-left:16px;color:var(--muted)}
+.fb-result li{margin:2px 0}
+.fb-result .advice{color:var(--muted-2);font-size:11.5px;margin-top:6px;line-height:1.65}
+
+/* ---------------- 连接流程步骤 ---------------- */
+.flow{padding:6px 17px 16px}
+.flow-step{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(148,163,184,.07);
+}
+.flow-step:last-child{border-bottom:none}
+.flow-n{
+  width:24px;height:24px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:12px;font-weight:600;border:1px solid var(--line-strong);
+  background:rgba(148,163,184,.08);color:var(--muted);
+}
+.flow-step.done .flow-n{background:rgba(52,211,153,.14);color:var(--green);border-color:rgba(52,211,153,.35)}
+.flow-step.now .flow-n{background:var(--teal-dim);color:var(--teal);border-color:rgba(45,212,191,.4)}
+.flow-step.fail .flow-n{background:var(--rose-dim);color:var(--rose);border-color:rgba(251,113,133,.35)}
+.flow-body{flex:1;min-width:0}
+.flow-body strong{font-size:13.5px;display:block;margin-bottom:2px;font-weight:500}
+.flow-body p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.flow-state{font-size:11.5px;flex:0 0 auto;color:var(--muted-2);padding-top:2px}
+
+@media (max-width:1160px){
+  .cand.with-shot{grid-template-columns:34px 1fr auto}
+  .cand.with-shot .cand-shot,.cand.with-shot .shot-empty{display:none}
+}
+
+/* ---------------- 采集状态 chip + 暂停按钮 ---------------- */
+.collect-chip{
+  font-size:11.5px;padding:3px 10px;border-radius:20px;
+  background:rgba(148,163,184,.12);color:var(--muted);
+  border:1px solid var(--line);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.collect-chip.running{
+  background:var(--teal-dim);color:var(--teal);
+  border-color:rgba(45,212,191,.32);
+  animation:pulseChip 1.8s ease-in-out infinite;
+}
+.collect-chip.paused{
+  background:var(--amber-dim);color:var(--amber);
+  border-color:rgba(251,191,36,.34);
+}
+@keyframes pulseChip{50%{opacity:.55}}
+.btn.on{
+  background:var(--amber-dim);color:var(--amber);
+  border-color:rgba(251,191,36,.4);
+}
+.btn.on:hover{background:rgba(251,191,36,.2)}
+
+/* 已沟通标记 */
+.badge.chat{
+  background:rgba(129,140,248,.14);color:var(--indigo);
+  border-color:rgba(129,140,248,.32);
+}
+
+/* 队列页说明条 */
+.queue-note{
+  margin:12px 17px 0;
+  padding:10px 13px;
+  border-radius:10px;
+  background:rgba(148,163,184,.06);
+  border:1px solid var(--line);
+  font-size:12px;line-height:1.75;color:var(--muted-2);
+}
+.queue-note b{color:var(--muted);font-weight:500}
+
+/* 工作台顶部「采集前先做一步」提示 */
+.desk-tip{
+  margin-bottom:13px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:12.5px;line-height:1.75;
+  color:var(--amber);
+  background:var(--amber-dim);
+  border:1px solid rgba(251,191,36,.26);
+}
+.desk-tip b{color:#fde68a}
+.desk-tip.ok{
+  color:var(--green);
+  background:rgba(52,211,153,.08);
+  border-color:rgba(52,211,153,.28);
+}
+.desk-tip.ok b{color:#6ee7b7}
+
+
+
+
+/* 卡片左侧的勾选框（原来的评分圆环已去掉） */
+.cand .pick{
+  display:flex;align-items:center;justify-content:center;
+  width:34px;flex:0 0 auto;align-self:center;
+}
+.cand .pick input{
+  width:18px;height:18px;cursor:pointer;accent-color:var(--teal);
+}
+/* ---------------- 打招呼状态（卡片右侧，替代原来的两个按钮） ---------------- */
+.cand-actions{ min-width:104px }
+.greet-state{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:6px 12px;border-radius:9px;
+  font-size:12.5px;font-weight:600;white-space:nowrap;
+  border:1px solid transparent;
+}
+.greet-state.ok{
+  background:rgba(45,212,191,.13);
+  border-color:rgba(45,212,191,.34);
+  color:#5eead4;
+}
+.greet-state.bad{
+  background:rgba(251,113,133,.12);
+  border-color:rgba(251,113,133,.34);
+  color:#fda4af;
+  cursor:help;
+}
+.greet-state.wait{
+  background:rgba(148,163,184,.09);
+  border-color:var(--line-strong);
+  color:var(--muted);
+}
+
+/* 已跳过：比「等待中」更明确，避免误导 */
+.greet-state.skip{
+  background:rgba(148,163,184,.07);
+  border-color:rgba(148,163,184,.28);
+  color:#94a3b8;
+  cursor:help;
+}
+
+/* 今日进度里的目标条数输入框 */
+.goal-input{
+  width:74px;
+  background:rgba(148,163,184,.08);
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  color:var(--amber);
+  font-size:20px;font-weight:700;
+  text-align:center;
+  padding:2px 6px;
+  font-variant-numeric:tabular-nums;
+}
+.goal-input:focus{
+  outline:none;
+  border-color:rgba(251,191,36,.55);
+  background:rgba(251,191,36,.08);
+}
+.kpi-progress{
+  height:5px;border-radius:99px;
+  background:rgba(148,163,184,.14);
+  overflow:hidden;margin-top:9px;
+}
+.kpi-progress i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#fbbf24,#f59e0b);
+}
+
+/* 采集台只有一个「今日任务」卡，别让它被 4 列网格拉成一条 */
+#greet-kpi{
+  grid-template-columns:minmax(0, 460px);
+}
+
+/* 进度条平滑过渡，看起来是"实时"在走 */
+.kpi-progress i{ transition: width .45s ease; }
+
+/* ---------------- 左下角：浏览器名额实时状态 ---------------- */
+.seat-card{
+  margin-top:10px;padding:10px 13px;border-radius:11px;
+  background:rgba(148,163,184,.05);
+  border:1px solid var(--line);
+}
+.seat-head{
+  display:flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:600;color:var(--muted);
+}
+.seat-head .dot{
+  width:7px;height:7px;border-radius:99px;
+  background:#64748b;flex:0 0 auto;
+}
+.seat-card.ok .seat-head .dot{ background:#2dd4bf; box-shadow:0 0 7px rgba(45,212,191,.7) }
+.seat-card.ok .seat-head{ color:#5eead4 }
+.seat-card.busy .seat-head .dot{ background:#fbbf24; box-shadow:0 0 7px rgba(251,191,36,.7) }
+.seat-card.busy .seat-head{ color:#fbbf24 }
+.seat-bar{
+  height:4px;border-radius:99px;background:rgba(148,163,184,.14);
+  overflow:hidden;margin-top:8px;
+}
+.seat-bar i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#2dd4bf,#38bdf8);
+  transition:width .4s ease;
+}
+.seat-card.busy .seat-bar i{ background:linear-gradient(90deg,#fbbf24,#f59e0b) }
+.seat-card p{
+  margin:6px 0 0;font-size:11px;color:var(--muted);line-height:1.6;
+}
+
+/* ---------------- 请求简历队列：打招呼话术 ---------------- */
+.hello-panel{ margin-bottom:14px }
+.hello-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.hello-input{
+  flex:1 1 320px; min-width:220px;
+  padding:9px 13px; border-radius:9px;
+  background:rgba(15,23,42,.55); border:1px solid var(--line);
+  color:var(--text); font-size:13.5px; font-family:inherit;
+  outline:none; transition:border-color .15s;
+}
+.hello-input:focus{ border-color:rgba(45,212,191,.55) }
+.hello-input::placeholder{ color:rgba(148,163,184,.6) }
+.hello-tip{ margin:8px 0 0; font-size:11.5px; color:var(--muted) }
+.hello-tip.ok{ color:#5eead4 }

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B Kill · 采集台</title>
+<link rel="stylesheet" href="/styles.css?v=1211124608" />
+<link rel="stylesheet" href="/extra.css?v=1211124608" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <link rel="stylesheet" href="/theme.css?v=1211124608"/><script>const _t=new URLSearchParams(location.search).get("t");if(_t)document.documentElement.dataset.theme="w"+_t;</script>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ 侧边栏 ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13" stroke="url(#g1)" stroke-width="1.6" opacity=".55"/>
+          <circle cx="16" cy="16" r="8" stroke="url(#g1)" stroke-width="1.6" opacity=".8"/>
+          <circle cx="16" cy="16" r="2.6" fill="#2dd4bf"/>
+          <path d="M16 16 L27 8" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32">
+            <stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#818cf8"/>
+          </linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>B Kill</strong>
+      </div>
+    </div>
+
+    <!-- 导航顺序可拖动调整，顺序存在浏览器本地 -->
+    <nav class="nav" id="nav" title="按住拖动可以调整顺序">
+      <a class="nav-item" data-view="job" draggable="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>
+        <span>岗位要求</span>
+      </a>
+      <a class="nav-item active" data-view="desk" draggable="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/></svg>
+        <span>采集台</span><i class="dot" id="nav-desk-dot"></i>
+      </a>
+      <a class="nav-item" data-view="screen" draggable="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/><circle cx="18" cy="18" r="3"/></svg>
+        <span>筛选台</span><i class="dot" id="nav-screen-dot"></i>
+      </a>
+      <a class="nav-item" data-view="resume" draggable="true">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg>
+        <span>请求简历队列</span><b class="pill" id="nav-resume-count">0</b>
+      </a>
+      <a class="nav-item" data-view="settings" draggable="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        <span>运行数据</span>
+      </a>
+      <a class="nav-item" data-view="manual" draggable="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+        <span>使用手册</span>
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="conn-card" id="conn-card">
+        <div class="conn-head"><i class="dot"></i><span id="conn-text">浏览器未连接</span></div>
+        <p id="conn-sub">点下面的按钮打开专用 BOSS 浏览器</p>
+        <!-- 浏览器被不小心关掉时，点这里重新拉起 -->
+        <button class="btn mini block" id="btn-start-browser" data-mode="start">打开专用浏览器</button>
+        <div class="cooldown" id="browser-cooldown" style="display:none">
+          还需等待 <b id="cooldown-sec">0</b> 秒才能再次启动
+        </div>
+        <p class="conn-tip">尽量别关浏览器窗口：关掉后云端名额要回收，再打开可能要等很久（几十秒到几分钟）。</p>
+      </div>
+
+      <div class="ver">v1.0 · 本地运行</div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="job-picker">
+        <label>当前岗位</label>
+        <select id="job-select"></select>
+        <button class="icon-btn" id="btn-refresh" title="刷新">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </div>
+
+      <!-- 顶部使用提示 -->
+      <div class="disclaimer-top">
+        <b>使用提示：</b>本工具只在本机运行，模拟人工读取页面与点击，不改动 BOSS 任何数据；自动操作仍有被平台判定异常的可能，请自行把控使用节奏与范围。
+      </div>
+    </header>
+
+    <!-- 连接状态条拆成两条：采集台一条、筛选台一条，各自在自己的页面里 -->
+    <div class="views">
+      <!-- ---------- 采集台 ---------- -->
+      <section class="view active" id="view-desk">
+        <div class="boss-bar" id="boss-bar-desk">
+          <i class="dot"></i>
+          <span class="txt" data-barbar-text>正在检测 BOSS 网页版连接…</span>
+          <span class="meta" data-barbar-meta></span>
+          <span class="boss-bar-spacer"></span>
+          <button class="btn mini ghost" data-barbar-refresh title="重新检测">重新检测</button>
+        </div>
+
+        <!-- 采集状态 + 操作按钮（原来在顶部栏，移到这里） -->
+        <div class="view-toolbar">
+          <div class="collect-strip" id="collect-strip">
+            <span class="cs-chip" id="cs-chip">待命</span>
+            <span class="cs-text" id="cs-text">还没开始采集</span>
+          </div>
+          <div class="top-actions">
+            <button class="btn ghost" id="btn-pause-collect">暂停</button>
+            <button class="btn ghost" id="btn-export">导出 Excel</button>
+            <button class="btn primary" id="btn-collect">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              开始采集并打招呼
+            </button>
+          </div>
+        </div>
+
+        <div class="collect-hint" id="collect-hint" style="display:none">
+          <b>采集进行中，别把 BOSS 那个窗口最小化。</b>
+          截图是从屏幕上把已经渲染出来的卡片拍下来，窗口最小化后就拍不到了。
+          可以切到别的软件、刷别的页面，只要不最小化那个窗口就行。
+        </div>
+
+        <!-- 打招呼的四个状态卡（原来在打招呼队列页顶部） -->
+        <div class="kpi-row" id="greet-kpi"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>打招呼列表 <span class="sub">采集到符合要求的人会当场打招呼，这里是名单</span></h2>
+            <div class="panel-tools">
+              <input id="search" class="search" placeholder="搜索姓名 / 职位 / 城市…" />
+              <label class="check"><input type="checkbox" id="select-all" /><span>全选</span></label>
+              <button class="btn mini ghost" id="btn-bulk-clear" disabled>批量清除</button>
+            </div>
+          </div>
+          <div class="card-list" id="card-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 岗位要求 ---------- -->
+      <section class="view" id="view-job">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>① 粘贴岗位信息，自动填写 <span class="sub">从 BOSS 复制整段，或直接写你的要求，识别后会自动填进下面各栏</span></h2>
+            <div class="panel-tools"><button class="btn ghost mini" id="btn-toggle-paste">收起</button></div>
+          </div>
+          <div id="paste-job-body">
+            <textarea id="job-paste" class="paste-job" placeholder="例：
+岗位：质检员
+城市：示例市
+薪资：8-11K
+年龄：22-40岁
+学历：大专
+经验：2年以上
+技能：熟悉8D、FMEA、来料检验，能独立处理客诉
+福利：包住、五险
+班制：长白班
+
+（写成一段话也可以：「招普工，某某市，18-45岁，初中以上，能接受两班倒，包住，月薪5500-7500」）"></textarea>
+            <div class="pj-foot">
+              <button class="btn primary" id="btn-parse-job">智能识别并填写到下面</button>
+              <span class="tagline" id="pj-result"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 已保存岗位：选一个就加载到下面表单，改完保存即可 -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>选择要修改的岗位 <span class="sub">所有保存过的岗位都在这里；选一个，下面表单就载入它，改完点「保存」</span></h2>
+            <div class="panel-tools">
+              <button class="btn mini ghost" id="btn-job-reload" title="重新载入当前岗位的已保存内容">重新载入</button>
+              <button class="btn mini ghost danger" id="btn-job-del-top">删除当前岗位</button>
+            </div>
+          </div>
+          <div class="job-picker-row">
+            <select id="job-edit-select"></select>
+            <span class="hint" id="job-edit-hint"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>② 核对并保存 <span class="sub">识别结果已填好，可以再改；改完先「保存」，再点「二次筛选」让条件生效</span></h2>
+            <div class="panel-tools">
+              <button class="btn ghost mini" id="btn-new-job">新建岗位</button>
+              <button class="btn" id="btn-rescreen-top">二次筛选</button>
+              <button class="btn primary" id="btn-save-job">保存</button>
+            </div>
+          </div>
+          <div class="job-form" id="job-form"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 筛选台（消息页筛人） ---------- -->
+      <section class="view" id="view-screen">
+        <div class="boss-bar" id="boss-bar-screen">
+          <i class="dot"></i>
+          <span class="txt" data-barbar-text>正在检测 BOSS 网页版连接…</span>
+          <span class="meta" data-barbar-meta></span>
+          <span class="boss-bar-spacer"></span>
+          <button class="btn mini ghost" data-barbar-refresh title="重新检测">重新检测</button>
+        </div>
+
+        <div class="view-toolbar">
+          <div class="collect-strip">
+            <span class="cs-chip" id="screen-chip">待命</span>
+            <span class="cs-text" id="screen-note">还没开始筛选</span>
+          </div>
+          <div class="top-actions">
+            <button class="btn ghost" id="btn-screen-pause" disabled>暂停筛选</button>
+            <button class="btn ghost" id="btn-export-screen">导出 Excel</button>
+            <button class="btn primary" id="btn-screen-start">开始筛选</button>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="screen-kpi"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="segmented" id="screen-tabs">
+              <button class="on" data-verdict="pass">符合要求</button>
+              <button data-verdict="fail">不符合要求</button>
+            </div>
+            <div class="panel-tools">
+              <input id="screen-search" class="search" placeholder="搜索姓名 / 职位 / 不符合原因…" />
+              <label class="check"><input type="checkbox" id="screen-select-all" /><span>全选</span></label>
+              <button class="btn mini" id="btn-bulk-resume" disabled>批量请求简历</button>
+              <button class="btn mini ghost" id="btn-bulk-verdict" disabled>批量改判</button>
+            </div>
+          </div>
+          <div class="card-list" id="screen-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 请求简历队列 ---------- -->
+      <section class="view" id="view-resume">
+        <div class="queue-hero" id="resume-hero"></div>
+
+        <!-- 求简历前说的第一句话（可改） -->
+        <div class="panel hello-panel">
+          <div class="panel-head">
+            <h2>求简历前说的话 <span class="sub">BOSS 要求双方都发过消息才能求简历，这里填你要发的那句</span></h2>
+          </div>
+          <div class="hello-row">
+            <input id="hello-text" class="hello-input" type="text" maxlength="80"
+                   placeholder="您好" />
+            <button class="btn mini primary" id="btn-hello-save">保存</button>
+            <button class="btn mini ghost" id="btn-hello-reset">恢复默认</button>
+          </div>
+          <p class="hello-tip" id="hello-tip">留空就用默认的「您好」。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>请求简历明细 <span class="sub">按顺序自动去 BOSS 点「求简历」→ 确认弹窗</span></h2>
+            <div class="panel-tools">
+              <button class="btn mini ghost" id="btn-resume-pause">暂停队列</button>
+              <button class="btn mini ghost danger" id="btn-resume-clear">清空待发</button>
+            </div>
+          </div>
+          <div class="queue-note" id="resume-note"></div>
+          <div id="resume-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 运行数据 ---------- -->
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-head"><h2>数据与维护 <span class="sub">长期运行必备</span></h2></div>
+            <div id="settings-data"></div>
+          </div></div>
+        <div class="panel">
+          <div class="panel-head"><h2>运行日志 <span class="sub">出问题时先看这里</span></h2></div>
+          <div id="log-list" class="log-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------- 使用手册 ---------- -->
+      <section class="view" id="view-manual">
+        <div id="manual-body"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="toast-wrap" class="toast-wrap"></div>
+<div id="modal-wrap" class="modal-wrap"></div>
+
+<!-- 界面脚本出错时把错误贴在页面底部，别让用户对着白屏猜 -->
+<script>
+window.addEventListener('error', function (e) {
+  try {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7f1d1d;color:#fff;padding:10px 14px;font:12px/1.6 monospace;white-space:pre-wrap';
+    d.textContent = '[界面脚本出错] ' + (e.message || '') + '  @ ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || 0);
+    document.body.appendChild(d);
+  } catch (_) {}
+}, true);
+</script>
+<script src="/app.js?v=1211124608"></script>
+</body>
+</html>

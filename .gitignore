@@ -1,0 +1,28 @@
+# ---- 运行数据（含真实候选人/截图/日志，绝不提交）----
+data/
+*_backups/
+_backups/
+
+# ---- 浏览器配置：登录态、Cookie、保存的密码 ----
+browser-profile/
+browse-profile/
+chrome-profile/
+
+# ---- 运行环境与依赖 ----
+runtime/
+node_modules/
+
+# ---- 日志与临时文件 ----
+*.log
+*.tmp
+*.bak
+*.bak-*
+_tmp/
+.user-exit
+.engine-lock
+.dnsfix-ip.json
+
+# ---- 系统垃圾 ----
+Thumbs.db
+desktop.ini
+.DS_Store

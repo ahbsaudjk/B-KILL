@@ -1,0 +1,132 @@
+/* ==========================================================
+   简约主题包 —— 用 body[data-theme] 覆盖，其它样式不动
+   ========================================================== */
+
+/* ---------- 主题 1：纯白极简（Linear 风） ---------- */
+html[data-theme="w1"]{background:#ffffff}html[data-theme="w1"] body{
+  --bg:#ffffff; --bg-2:#fafafa;
+  --panel:#ffffff; --panel-solid:#ffffff;
+  --line:#ededed; --line-strong:#dcdcdc;
+  --text:#111111; --muted:#6b6b6b; --muted-2:#9b9b9b;
+  --teal:#111111; --teal-dim:rgba(17,17,17,.06);
+  --indigo:#5856d6; --indigo-dim:rgba(88,86,214,.08);
+  --amber:#b45309; --amber-dim:rgba(180,83,9,.08);
+  --rose:#dc2626; --rose-dim:rgba(220,38,38,.07);
+  --green:#15803d;
+  --radius:12px; --radius-sm:8px;
+  --shadow:none;
+  background:#ffffff;
+  color:#111111;
+}
+html[data-theme="w1"] .panel,
+html[data-theme="w1"] .card,
+html[data-theme="w1"] .sidebar,
+html[data-theme="w1"] .topbar,
+html[data-theme="w1"] .modal-box{
+  background:#ffffff !important;
+  backdrop-filter:none !important;
+  border-color:#ededed !important;
+  box-shadow:none !important;
+}
+html[data-theme="w1"] .btn{background:#fafafa;border:1px solid #e5e5e5;color:#111}
+html[data-theme="w1"] .btn:hover{background:#f2f2f2}
+html[data-theme="w1"] .btn.primary{background:#111;border-color:#111;color:#fff}
+html[data-theme="w1"] .btn.primary:hover{background:#333}
+html[data-theme="w1"] .nav-item.active{background:#f5f5f5;color:#111}
+html[data-theme="w1"] .input,
+html[data-theme="w1"] select,
+html[data-theme="w1"] textarea{background:#fafafa;border:1px solid #e5e5e5;color:#111}
+html[data-theme="w1"] .input:focus,
+html[data-theme="w1"] select:focus,
+html[data-theme="w1"] textarea:focus{background:#fff;border-color:#111;box-shadow:none}
+html[data-theme="w1"] .switch .track{background:#e5e5e5}
+html[data-theme="w1"] .switch input:checked + .track{background:#111}
+html[data-theme="w1"] ::-webkit-scrollbar-thumb{background:#dcdcdc}
+
+/* ---------- 主题 2：暖白杂志（Notion 风） ---------- */
+html[data-theme="w2"]{background:#f7f6f3}html[data-theme="w2"] body{
+  --bg:#f7f6f3; --bg-2:#fffefc;
+  --panel:#ffffff; --panel-solid:#ffffff;
+  --line:#e8e6e1; --line-strong:#d8d5ce;
+  --text:#1c1c1a; --muted:#6f6d68; --muted-2:#9a978f;
+  --teal:#0f766e; --teal-dim:rgba(15,118,110,.07);
+  --indigo:#4f46e5; --indigo-dim:rgba(79,70,229,.07);
+  --amber:#a16207; --amber-dim:rgba(161,98,7,.08);
+  --rose:#be123c; --rose-dim:rgba(190,18,60,.07);
+  --green:#15803d;
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 1px 2px rgba(16,15,14,.04), 0 8px 24px -12px rgba(16,15,14,.10);
+  background:#f7f6f3;
+  color:#1c1c1a;
+}
+html[data-theme="w2"] .panel,
+html[data-theme="w2"] .card,
+html[data-theme="w2"] .sidebar,
+html[data-theme="w2"] .topbar,
+html[data-theme="w2"] .modal-box{
+  background:#ffffff !important;
+  backdrop-filter:none !important;
+  border-color:#e8e6e1 !important;
+}
+html[data-theme="w2"] .btn{background:#fff;border:1px solid #e2e0da;color:#1c1c1a}
+html[data-theme="w2"] .btn:hover{background:#faf9f6}
+html[data-theme="w2"] .btn.primary{background:#1c1c1a;border-color:#1c1c1a;color:#fff}
+html[data-theme="w2"] .btn.primary:hover{background:#37372f}
+html[data-theme="w2"] .nav-item.active{background:#f1efea;color:#1c1c1a}
+html[data-theme="w2"] .input,
+html[data-theme="w2"] select,
+html[data-theme="w2"] textarea{background:#fbfaf7;border:1px solid #e5e3dd;color:#1c1c1a}
+html[data-theme="w2"] .input:focus,
+html[data-theme="w2"] select:focus,
+html[data-theme="w2"] textarea:focus{background:#fff;border-color:#c9c5bc;box-shadow:0 0 0 3px rgba(79,70,229,.08)}
+html[data-theme="w2"] .switch .track{background:#e2e0da}
+html[data-theme="w2"] .switch input:checked + .track{background:#4f46e5}
+html[data-theme="w2"] ::-webkit-scrollbar-thumb{background:#dcd9d2}
+
+/* ---------- 主题 3：冷灰办公（GitHub 风） ---------- */
+html[data-theme="w3"]{background:#f6f8fa}html[data-theme="w3"] body{
+  --bg:#f6f8fa; --bg-2:#ffffff;
+  --panel:#ffffff; --panel-solid:#ffffff;
+  --line:#d8dee4; --line-strong:#c6ccd3;
+  --text:#1f2328; --muted:#656d76; --muted-2:#8c959f;
+  --teal:#0969da; --teal-dim:rgba(9,105,218,.08);
+  --indigo:#6639ba; --indigo-dim:rgba(102,57,186,.07);
+  --amber:#9a6700; --amber-dim:rgba(154,103,0,.08);
+  --rose:#cf222e; --rose-dim:rgba(207,34,46,.07);
+  --green:#1a7f37;
+  --radius:8px; --radius-sm:6px;
+  --shadow:0 1px 0 rgba(31,35,40,.04);
+  background:#f6f8fa;
+  color:#1f2328;
+}
+html[data-theme="w3"] .panel,
+html[data-theme="w3"] .card,
+html[data-theme="w3"] .sidebar,
+html[data-theme="w3"] .topbar,
+html[data-theme="w3"] .modal-box{
+  background:#ffffff !important;
+  backdrop-filter:none !important;
+  border-color:#d8dee4 !important;
+  box-shadow:none !important;
+}
+html[data-theme="w3"] .btn{background:#f6f8fa;border:1px solid #d0d7de;color:#1f2328}
+html[data-theme="w3"] .btn:hover{background:#eef1f4}
+html[data-theme="w3"] .btn.primary{background:#1f883d;border-color:#1f883d;color:#fff}
+html[data-theme="w3"] .btn.primary:hover{background:#1a7f37}
+html[data-theme="w3"] .nav-item.active{background:#eef1f4;color:#1f2328}
+html[data-theme="w3"] .input,
+html[data-theme="w3"] select,
+html[data-theme="w3"] textarea{background:#fff;border:1px solid #d0d7de;color:#1f2328}
+html[data-theme="w3"] .input:focus,
+html[data-theme="w3"] select:focus,
+html[data-theme="w3"] textarea:focus{border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,.12)}
+html[data-theme="w3"] .switch .track{background:#d0d7de}
+html[data-theme="w3"] .switch input:checked + .track{background:#1f883d}
+html[data-theme="w3"] ::-webkit-scrollbar-thumb{background:#d0d7de}
+/* 侧栏是渐变背景，单独压掉 */
+html[data-theme="w1"] .sidebar{background:#fafafa !important;border-right:1px solid #ededed !important;backdrop-filter:none !important}
+html[data-theme="w2"] .sidebar{background:#f1efea !important;border-right:1px solid #e8e6e1 !important;backdrop-filter:none !important}
+html[data-theme="w3"] .sidebar{background:#eef1f4 !important;border-right:1px solid #d8dee4 !important;backdrop-filter:none !important}
+html[data-theme="w1"] .brand-mark{background:#f0f0f0 !important}
+html[data-theme="w2"] .brand-mark{background:#fff !important}
+html[data-theme="w3"] .brand-mark{background:#e2e8ef !important}
