@@ -9,7 +9,7 @@ import net from 'node:net';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { writeFileSync, mkdirSync, existsSync, unlinkSync, readdirSync, statSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, unlinkSync, readdirSync, statSync, readFileSync } from 'node:fs';
 import { Store, uid, DEFAULT_SETTINGS } from './lib/store.mjs';
 import { rankCandidates, scoreCandidate, parseCardText, parseCardBlock, fmtSalary, EDU_RANK } from './lib/matcher.mjs';
 import { Rhythm } from './lib/scheduler.mjs';
@@ -25,6 +25,10 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PORT = Number(process.env.PORT || process.argv.find((a) => a.startsWith('--port='))?.split('=')[1] || 5188);
 const HOST = '127.0.0.1';
+
+// 版本号只认 package.json 一处，避免 health / state / 界面各写一个数
+const PKG = JSON.parse(readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
+const VERSION = String(PKG.version || '0.0.0');
 
 
 const store = new Store(path.join(__dirname, 'data'));
@@ -1861,7 +1865,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/health') {
       return ok(res, {
         name: 'boss-hr-radar',
-        version: '1.0.0',
+        version: VERSION,
         uptimeSec: Math.round((Date.now() - runtime.startedAt) / 1000),
         clients: [],
         candidates: store.db.candidates.length,
@@ -2491,7 +2495,7 @@ const server = http.createServer(async (req, res) => {
           // 暂停时不看这个超时 —— 暂停本来就长时间没动静，不能因此显示成"待命"。
           active: !!runtime.collect.active && (!!runtime.collect.paused || now - runtime.collect.lastSeen < 45000),
         },
-        server: { version: '1.0.0', uptimeSec: Math.round((now - runtime.startedAt) / 1000), dbVersion: store.version },
+        server: { version: VERSION, uptimeSec: Math.round((now - runtime.startedAt) / 1000), dbVersion: store.version },
         paths: { extension: path.join(__dirname, 'extension'), data: path.join(__dirname, 'data'), root: __dirname },
         // 筛选台 / 请求简历队列
         screened: store.db.screened.slice(-600),

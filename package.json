@@ -1,6 +1,6 @@
 {
   "name": "boss-hr-radar",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "private": false,
   "type": "module",
   "description": "本地招聘候选人筛选工作台：读取 BOSS 网页候选人卡片、按岗位条件打分、按人工节奏打招呼（CloakBrowser 引擎）",
